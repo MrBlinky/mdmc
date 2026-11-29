@@ -1,5 +1,5 @@
 ################################################################################
-#  MDM-Linker v1.02                  Edwin Blink aka  Blinky Oct 2015-Aug 2023 #
+#  MDM-Linker v1.03                  Edwin Blink aka  Blinky Oct 2015-Nov 2026 #
 ################################################################################
 
 import sys
@@ -16,11 +16,19 @@ except:
 
 PATCH_DIR = 'mdm-patches'
 
+def fixPath(filename):
+    if os.sep == "\\":  filename = filename.replace("/","\\")
+    else: filename = filename.replace("\\","/")
+    if not os.path.isabs(filename): filename = path + filename
+    return filename
+
+
 def usage():
     print('USAGE:\n')
     print('To dump a ROM:\nmdm-linker.py -r serialPort startBank numberOfBanks romFilename\n')
     print('To flash a ROM:\nmdm-linker.py -w serialPort startBank romFilename\n')
     print('To create a MDM patched ROM:\nmdm-linker.py -c startBank romFilename\n')
+    print('To create a set of MDM patched ROMs from a list:\nmdm-linker.py -l [startBank] romlistFilename\n')
     print('Example:\nmdm-linker.py -w COM1 0 space-invaders.bin\n')
     print('Note:\nWhen flashing ROMs make sure the rom size is 4K or a multiple of 4K\n')
     exit()
@@ -114,6 +122,53 @@ if (sys.argv[1] == '-c') and (len(sys.argv) == 4):  # -c startBank filename
       print('Patched ROM created.')
     exit()
 
+if (sys.argv[1] == '-l') and ((len(sys.argv) == 3) or (len(sys.argv) == 4)):
+    if len(sys.argv) == 3: 
+        startbank = 0
+        filename  = os.path.abspath(sys.argv[2])
+    else:
+        startbank = int(sys.argv[2])
+        filename  = os.path.abspath(sys.argv[3])
+    path = os.path.dirname(filename)+os.sep
+    f = open(filename,"r")
+    romlist = f.read().splitlines()
+    f.close()
+    romset = bytearray()
+    banktable = []
+    for romfile in romlist:
+        f = open(fixPath(romfile), 'rb')
+        buf = bytearray(f.read())
+        f.close()
+        rom_md5 = hashlib.md5(buf).hexdigest()
+        patched = False
+        if os.path.exists(PATCH_DIR):
+            for file in os.listdir(PATCH_DIR):
+                if file.endswith('.mdm'):
+                    if patchFile(file):
+                        patched = True
+                        break
+        if patched:
+            print('Added patched rom ' + romfile)
+        else:
+            print('Added unmodified rom ' + romfile)
+        if len(buf) == 2048: buf += buf
+        banktable.append(startbank + 128*(len(buf) == 4096))
+        romset += buf
+        startbank += len(buf) // 4096
+    filename = os.path.splitext(filename)[0]+'-mdm.bin'        
+    f = open(filename,'wb')
+    f.write(romset)
+    f.close()
+    print('\nSaved rom to ' + filename)
+    h = ''
+    a = '    .byte   '
+    for bank in banktable:
+      h += '{:02X} '.format(bank)
+      a += '${:02X},'.format(bank)
+    print('\nBanktable data for hexeditor:\n' + h[:-1])
+    print('\nBanktable data for assembler:\n' + a[:-1])
+    exit()
+        
 try:
     com = serial.Serial()
     com.port = sys.argv[2]
