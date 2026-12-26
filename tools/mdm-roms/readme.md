@@ -3,10 +3,10 @@ A romlist is a text file containing a list of rom filenames including a
 
 example directory structure:
 
-+-ROMS
-| +-game.bin 
-+-ROMSETS
-  +-romlist.txt
++-ROMS  
+| +-game.bin  
++-ROMSETS  
+  +-romlist.txt  
 
 For example if you have the above directory structure where the game roms
 are in th ROMS folder and the romlists are in the ROMSETS folder then the
