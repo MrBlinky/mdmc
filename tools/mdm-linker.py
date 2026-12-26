@@ -1,5 +1,5 @@
 ################################################################################
-#  MDM-Linker v1.03                  Edwin Blink aka  Blinky Oct 2015-Nov 2026 #
+#  MDM-Linker v1.04                  Edwin Blink aka Blinky Oct 2015-Dec 2026  #
 ################################################################################
 
 import sys
@@ -91,7 +91,7 @@ def getPageSize():
   if info[0] == 0x1f and (info[1] == 0xa4 or info[1] == 0xda): pagesize = 256
   elif info[0] == 0xDA and info[1] == 0x46: pagesize = 256
   
-print('MDM-Linker v1.02                  Edwin Blink aka Blinky Oct 2015-Aug 2023\n')
+print('MDM-Linker v1.04                  Edwin Blink aka Blinky Oct 2015-Dec 2026\n')
 
 if  (len(sys.argv) < 3):
     usage()
@@ -136,37 +136,47 @@ if (sys.argv[1] == '-l') and ((len(sys.argv) == 3) or (len(sys.argv) == 4)):
     romset = bytearray()
     banktable = []
     for romfile in romlist:
+        title = ''
+        i = romfile.find(';')
+        if i >= 0:
+            title = romfile[:i].upper()
+            romfile = romfile[i+1:]
         f = open(fixPath(romfile), 'rb')
         buf = bytearray(f.read())
         f.close()
-        rom_md5 = hashlib.md5(buf).hexdigest()
-        patched = False
-        if os.path.exists(PATCH_DIR):
-            for file in os.listdir(PATCH_DIR):
-                if file.endswith('.mdm'):
-                    if patchFile(file):
-                        patched = True
-                        break
-        if patched:
-            print('Added patched rom ' + romfile)
-        else:
-            print('Added unmodified rom ' + romfile)
-        if len(buf) == 2048: buf += buf
-        banktable.append(startbank + 128*(len(buf) == 4096))
-        romset += buf
+        if title != 'SAFETYNET' and title != 'MENU':
+            patched = False
+            rom_md5 = hashlib.md5(buf).hexdigest()
+            if os.path.exists(PATCH_DIR):
+                for file in os.listdir(PATCH_DIR):
+                    if file.endswith('.mdm'):
+                        if patchFile(file):
+                            patched = True
+                            break
+            if patched:
+                print('Added patched rom ' + romfile)
+            else:
+                print('Added unmodified rom ' + romfile)
+            if len(buf) == 2048: buf += buf
+            banktable.append(startbank + 128*(len(buf) == 4096))
+            romset += buf
         startbank += len(buf) // 4096
-    filename = os.path.splitext(filename)[0]+'-mdm.bin'        
-    f = open(filename,'wb')
-    f.write(romset)
-    f.close()
-    print('\nSaved rom to ' + filename)
-    h = ''
-    a = '    .byte   '
-    for bank in banktable:
-      h += '{:02X} '.format(bank)
-      a += '${:02X},'.format(bank)
-    print('\nBanktable data for hexeditor:\n' + h[:-1])
-    print('\nBanktable data for assembler:\n' + a[:-1])
+    if len(romset) == 0:    
+        print ('No romset was created.')
+    else:
+        filename = os.path.splitext(filename)[0]+'-mdm.bin'        
+        f = open(filename,'wb')
+        f.write(romset)
+        f.close()
+        print('\nSaved rom to ' + filename)
+        h = ''
+        a = '    .byte   '
+        if len(banktable):
+            for bank in banktable:
+                h += '{:02X} '.format(bank)
+                a += '${:02X},'.format(bank)
+            print('\nBanktable data for hexeditor:\n' + h[:-1])
+            print('\nBanktable data for assembler:\n' + a[:-1])
     exit()
         
 try:
