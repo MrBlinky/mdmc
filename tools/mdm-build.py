@@ -1,5 +1,5 @@
 ################################################################################
-print ("MDM rom builder v1.0 by Mr.Blinky Dec 2026\n")
+print ("MDM rom builder v1.01 by Mr.Blinky Dec 2026\n")
 ################################################################################
 
 import sys
@@ -19,8 +19,10 @@ menubase = -1
 
 def usage():
   print('USAGE:\n')
-  print(os.path.basename(sys.argv[0])+' romlist.\n')
+  print(os.path.basename(sys.argv[0])+' romlist. [-nolock][-flash]\n')
   print("Build MDM cart rom using the supplied romlist file.")
+  print("Use -nolock for roms > 512K and flashcarts > 256K")
+  print("Use -flash for roms written to flashcarts")
   sys.exit()
 
 def fixPath(filename):
@@ -127,13 +129,19 @@ def patchFile(file,startbank):
 
 ################################################################################
 
-if len(sys.argv) != 2: usage()
+if len(sys.argv) < 2: usage()
 filename  = os.path.abspath(sys.argv[1])
 path = os.path.dirname(filename)+os.sep
 f = open(filename,"r")
 romlist = f.read().splitlines()
 f.close()
 
+NoLock = False
+Flash = False
+for arg in sys.argv:
+  if arg.lower() == '-nolock': NoLock = True
+  if arg.lower() == '-flash': Flash = True
+  
 for romfile in romlist:
   if len (romfile.strip()) > 0 and romfile[0] != '#':
     title = "GAMETITLE_{:03}".format(len(romsizetable)+1)
@@ -210,8 +218,11 @@ if menubase >= 0:
   romset[menuAddr('PatchLastPageLSB')] = LastPage & 0xFF
   romset[menuAddr('PatchLastPageMSB')] = LastPage >> 8 | 0xF0
   #for flashchip
-  #romset[menuAddr('PatchBankFix')] = 0
-  #romset[menuAddr('PatchLock')] = 0
+  if Flash: romset[menuAddr('PatchBankFix')] = 0x40
+  else: romset[menuAddr('PatchBankFix')] = 0
+  #for bankswitch locking
+  if NoLock: romset[menuAddr('PatchLock')] = 0
+  else: romset[menuAddr('PatchLock')] = 0x80
   
   romset[menuAddr('PatchStartBank')] = firstTitleBank 
 if len(romset) != 0:    
