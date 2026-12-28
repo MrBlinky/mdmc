@@ -1,0 +1,251 @@
+--- Symbol List (sorted by symbol)
+0.clear                  ffeb              (R )
+0.FREE_BYTES             0000                  
+0.NoOverFlow             f4c0              (R )
+0.NoUnderflow            f465              (R )
+1.next0                  f0d7              (R )
+1.rep0                   f0aa              (R )
+10.next4                 f2c8              (R )
+10.rep4                  f29d              (R )
+11.VSLP1                 f324              (R )
+2.next1                  f10f              (R )
+2.rep1                   f0e2              (R )
+3.next2                  f147              (R )
+3.rep2                   f11a              (R )
+4.next3                  f17f              (R )
+4.rep3                   f152              (R )
+5.next4                  f1b7              (R )
+5.rep4                   f18a              (R )
+6.next0                  f1f0              (R )
+6.rep0                   f1c5              (R )
+7.next1                  f226              (R )
+7.rep1                   f1fb              (R )
+8.next2                  f25c              (R )
+8.rep2                   f231              (R )
+9.next3                  f292              (R )
+9.rep3                   f267              (R )
+ASCIIBT                  0045              (R )
+AUDC0                    0015                  
+AUDC1                    0016                  
+AUDF0                    0017                  
+AUDF1                    0018                  
+AUDV0                    0019                  
+AUDV1                    001a                  
+BankSwitchBank           00f4                  
+BankSwitchCode           00f3                  
+BankswitchStr            fff5                  
+burn12                   f446                  
+burn14                   f445              (R )
+burn16                   f444              (R )
+BYTESTRA                 0020              (R )
+CART_FLASH               0000              (R )
+CART_LOCK                0080              (R )
+CAs                      008c              (R )
+CCP                      0064              (R )
+CDD                      0090              (R )
+CDt                      0097                  
+Ch0                      0034              (R )
+Ch1                      0013              (R )
+Ch2                      0021              (R )
+Ch3                      0025              (R )
+Ch4                      001a              (R )
+Ch5                      0027              (R )
+Ch6                      0038              (R )
+Ch7                      001d              (R )
+Ch8                      0030              (R )
+Ch9                      002c              (R )
+ChA                      006d              (R )
+CHAR1                    0020              (R )
+CHAR2                    0047              (R )
+CHAR3                    0041              (R )
+CHAR4                    004d              (R )
+chara                    0080              (R )
+charb                    0085              (R )
+charc                    008a              (R )
+chard                    008f              (R )
+chare                    0094              (R )
+charf                    0099              (R )
+charg                    009e              (R )
+chars                    00a2              (R )
+CharSpr                  f000              (R )
+ChB                      0049              (R )
+ChC                      003c              (R )
+ChD                      004d              (R )
+ChE                      0000              (R )
+ChF                      000f              (R )
+ChG                      0040              (R )
+ChH                      0088              (R )
+ChI                      0004              (R )
+ChJ                      0051              (R )
+ChK                      0085              (R )
+ChL                      000c              (R )
+ChM                      0077              (R )
+ChN                      0056              (R )
+ChO                      0034              (R )
+ChP                      0068              (R )
+ChQ                      0044              (R )
+ChR                      007b              (R )
+ChS                      005a              (R )
+ChT                      0017              (R )
+ChU                      0055              (R )
+ChV                      0071              (R )
+ChW                      0075              (R )
+ChX                      0082              (R )
+ChY                      007f              (R )
+ChZ                      0008              (R )
+clear                    f2e1              (R )
+CMn                      009a              (R )
+ColorBG                  0000              (R )
+ColorHighlight           0046              (R )
+ColorTitle               00a4              (R )
+COLUBK                   0009              (R )
+COLUP0                   0006              (R )
+COLUP1                   0007              (R )
+COLUPF                   0008              (R )
+continue                 f3b9              (R )
+COP                      005f              (R )
+CSQ                      0093                  
+CTRLPF                   000a              (R )
+CXBLPF                   0006                  
+CXCLR                    002c                  
+CXM0FB                   0004                  
+CXM0P                    0000                  
+CXM1FB                   0005                  
+CXM1P                    0001                  
+CXP0FB                   0002                  
+CXP1FB                   0003                  
+CXPPMM                   0007                  
+DownPressed              f4a3              (R )
+DrawBlanks               f3b4              (R )
+DrawBlankTitle           f3b2              (R )
+DrawSelectedTitle        f1ba              (R )
+DrawTitle                f09f              (R )
+ENABL                    001f              (R )
+ENAM0                    001d              (R )
+ENAM1                    001e              (R )
+ExecuteTitle             f3eb              (R )
+FindBank                 f3ef              (R )
+FirstPage                f4c2              (R )
+FirstTitleBank           0001              (R )
+GameLoop                 f322              (R )
+GRP0                     001b              (R )
+GRP1                     001c              (R )
+HFX0                     0004              (R )
+HFX1                     0008              (R )
+HFX2                     0006              (R )
+HFX3                     0002              (R )
+HFX4                     0000              (R )
+HMBL                     0024              (R )
+HMCLR                    002b                  
+HMM0                     0022              (R )
+HMM1                     0023              (R )
+HMOVE                    002a              (R )
+HMP0                     0020              (R )
+HMP1                     0021              (R )
+INIRQ                    0285                  
+InitRam                  f2d9              (R )
+INPT0                    0008                  
+INPT1                    0009                  
+INPT2                    000a                  
+INPT3                    000b                  
+INPT4                    000c              (R )
+INPT5                    000d                  
+InterruptVectors         fffa                  
+INTIM                    0284              (R )
+INV                      0000              (R )
+JoyDelay                 00a7              (R )
+LastButtonState          00f0                  
+LastPage                 ff45              (R )
+LastPageTopTitle         00cf              (R )
+LeftPressed              f467              (R )
+LineCounter              00a4              (R )
+mainTextLoop             f33c              (R )
+MenuBarGfx               003e              (R )
+NextPage                 f4b5              (R )
+noBankFix                f41e              (R )
+NoChange                 f44b              (R )
+NoLock                   f418              (R )
+NrLines                  0009              (R )
+NrTitles                 00d3              (R )
+NrTitlesPerPage          0009              (R )
+NUSIZ0                   0004              (R )
+NUSIZ1                   0005              (R )
+overscan                 f3ca              (R )
+OVSCAN_TMR               001f              (R )
+PAL                      0000              (R )
+PatchBankFix             f41d                  
+PatchLastLine            f477                  
+PatchLastPageLSB         f47f                  
+PatchLastPageMSB         f483                  
+PatchLastPageTitle1      f471                  
+PatchLastPageTitle2      f494                  
+PatchLastTitle1          f47b                  
+PatchLastTitle2          f4a6                  
+PatchLock                f417                  
+PatchStartBank           ffe7                  
+PatchTitles1             f3a6                  
+PatchTitles2             f473                  
+PatchTitles3             f490                  
+PF0                      000d                  
+PF1                      000e              (R )
+PF2                      000f                  
+PrevPage                 f45a              (R )
+RamData                  ffe3              (R )
+RamDataEnd               fff3              (R )
+REFP0                    000b                  
+REFP1                    000c                  
+RepeatDelay              0008              (R )
+RESBL                    0014              (R )
+ResetJoyDelay            f447              (R )
+RESM0                    0012              (R )
+RESM1                    0013              (R )
+RESMP0                   0028                  
+RESMP1                   0029                  
+RESP0                    0010              (R )
+RESP1                    0011              (R )
+RightPressed             f488              (R )
+RomSizeTable             ff79              (R )
+RSYNC                    0003                  
+Selected                 f3ac              (R )
+SelectedLine             00a6              (R )
+SelectedTitle            00a5              (R )
+SetJoyDelay              f449              (R )
+SetLastPage              f47c              (R )
+SetLastTitle             f476              (R )
+SetPage_MSB              f484              (R )
+Spc                      0091              (R )
+Stack                    00ef                  
+Start                    f2cb              (R )
+SWACNT                   0281              (R )
+SWBCNT                   0283              (R )
+SWCHA                    0280              (R )
+SWCHB                    0282              (R )
+T1024T                   0297                  
+testRomSize              f410              (R )
+textLineLoop             f342              (R )
+textPtr                  00a3              (R )
+TFX0                     0008              (R )
+TFX1                     0006              (R )
+TFX2                     0004              (R )
+TFX3                     0002              (R )
+TFX4                     0000              (R )
+TIM1T                    0294                  
+TIM64T                   0296              (R )
+TIM8T                    0295                  
+TitleLen                 000d              (R )
+TitleStringPtr           00f1              (R )
+TitleStringPtr_MSB       00f2                  
+TitleStrings             f4c2              (R )
+UpPressed                f44c              (R )
+UserInput                f423              (R )
+VBLANK                   0001                  
+VBLANK_TMR               002a              (R )
+vbLoop                   f333              (R )
+VDELBL                   0027                  
+VDELP0                   0025              (R )
+VDELP1                   0026              (R )
+VERSION_MACRO            006a                  
+VSYNC                    0000              (R )
+wait                     f3e3              (R )
+WSYNC                    0002              (R )
+--- End of Symbol List.
